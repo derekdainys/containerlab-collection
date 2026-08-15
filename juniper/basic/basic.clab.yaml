@@ -1,0 +1,11 @@
+name: day-one-sr
+prefix: ""
+topology:
+  groups:
+    junos:
+      kind: juniper_vjunosrouter
+      image: vjunos-router:25.4R1.12
+  nodes:
+    R1:
+      group: junos
+
