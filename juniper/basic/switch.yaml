@@ -1,0 +1,11 @@
+name: basic
+prefix: ""
+topology:
+  groups:
+    junos:
+      kind: juniper_vjunosswitch
+      image: vjunos-switch:25.4R1.12
+  nodes:
+    R1:
+      group: junos
+

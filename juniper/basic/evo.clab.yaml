@@ -1,0 +1,11 @@
+name: basic
+prefix: ""
+topology:
+  groups:
+    junos:
+      kind: juniper_vjunosevolved
+      image: vjunos-evolved:25.4R1.13-EVO 
+  nodes:
+    R1:
+      group: junos
+
