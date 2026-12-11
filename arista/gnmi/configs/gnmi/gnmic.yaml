@@ -1,0 +1,59 @@
+username: admin
+password: admin
+insecure: true
+encoding: json_ietf
+
+targets:
+  clab-arista-gnmi-leaf1:6030:
+  clab-arista-gnmi-leaf2:6030:
+
+subscriptions:
+  all-intf-counters:
+    paths:
+      - /interfaces/interface/state/counters
+    mode: stream
+    stream-mode: sample
+    sample-interval: 10s
+
+  all-intf-state:
+    paths:
+      - /interfaces/interface/state/admin-status
+      - /interfaces/interface/state/oper-status
+      - /interfaces/interface/state/mtu
+      - /interfaces/interface/state/high-speed
+    mode: stream
+    stream-mode: on-change
+
+  all-system-state:
+    paths:
+      - /system/state
+      - /system/memory/state
+      - /system/cpus/cpu/state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  all-network-instances:
+    paths:
+      - /network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state/session-state
+      - /network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state/counters
+    mode: stream
+    stream-mode: sample
+    sample-interval: 15s
+
+  all-components:
+    paths:
+      - /components/component/state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 60s
+
+outputs:
+  prom-out:
+    type: prometheus
+    listen: ":9804"
+    path: /metrics
+    strings-as-labels: true
+    enable-metric-name: false
+    append-subscription-name: false
+    cache: {}

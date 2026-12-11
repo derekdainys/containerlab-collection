@@ -1,0 +1,47 @@
+name: arista-gnmi
+
+topology:
+  kinds:
+    arista_ceos:
+      image: ceos:4.34.0F
+      env:
+        CLAB_MGMT_VRF: MGMT
+
+  nodes:
+    leaf1:
+      kind: arista_ceos
+    leaf2:
+      kind: arista_ceos
+    gnmic:
+      kind: linux
+      image: ghcr.io/openconfig/gnmic:latest
+      binds:
+        - configs/gnmi/gnmic.yaml:/app/gnmic.yml
+      cmd: --config /app/gnmic.yml subscribe
+
+    prometheus:
+      kind: linux
+      image: prom/prometheus:latest
+      binds:
+        - configs/prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml
+      cmd: --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus
+      ports:
+        - 9090:9090
+
+    grafana:
+      kind: linux
+      image: grafana/grafana:latest
+      env:
+        GF_SECURITY_ADMIN_USER: admin
+        GF_SECURITY_ADMIN_PASSWORD: admin
+        GF_AUTH_ANONYMOUS_ENABLED: "true"
+        GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      binds:
+        - configs/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
+        - configs/grafana/provisioning/dashboards/dashboards.yaml:/etc/grafana/provisioning/dashboards/dashboards.yml
+        - configs/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      ports:
+        - 3000:3000
+
+  links:
+    - endpoints: ["leaf1:eth1", "leaf2:eth1"]
