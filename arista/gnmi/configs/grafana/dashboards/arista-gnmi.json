@@ -1,0 +1,42 @@
+{
+  "title": "Arista gNMI Telemetry",
+  "uid": "arista-gnmi-lab",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Ethernet1 In/Out Bytes Rate (B/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "rate(interfaces_interface_state_counters_in_octets[1m])",
+          "legendFormat": "{{source}} {{interface_name}} RX",
+          "refId": "A"
+        },
+        {
+          "expr": "rate(interfaces_interface_state_counters_out_octets[1m])",
+          "legendFormat": "{{source}} {{interface_name}} TX",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "BGP Neighbor Session State",
+      "type": "table",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "network_instances_network_instance_protocols_protocol_bgp_neighbors_neighbor_state_session_state",
+          "legendFormat": "",
+          "instant": true,
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}
