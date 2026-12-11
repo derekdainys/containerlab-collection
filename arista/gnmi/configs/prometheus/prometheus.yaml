@@ -12,3 +12,4 @@ scrape_configs:
         regex: "clab-arista-gnmi-(.+):[0-9]+"
         target_label: source
         replacement: "$1"
+  
