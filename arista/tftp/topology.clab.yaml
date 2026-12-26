@@ -36,4 +36,4 @@ topology:
         - mkdir -p /srv/tftp 
         - chmod -R 777 /srv/tftp
         - in.tftpd --listen --address 0.0.0.0:69 --secure --create /srv/tftp
-        - cd /srv/tftp && python3 -m http.server 8080
+        - python3 -m http.server -d /srv/tftp 8080
