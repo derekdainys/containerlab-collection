@@ -1,0 +1,43 @@
+---
+veos1:
+    username: admin
+    password: admin
+    platform: arista_eos
+    hostname: 172.20.20.4
+    groups:
+      - arista
+veos2:
+    username: admin
+    password: admin
+    platform: arista_eos
+    hostname: 172.20.20.5
+    groups:
+      - arista
+veos3:
+    username: admin
+    password: admin
+    platform: arista_eos
+    hostname: 172.20.20.6
+    groups:
+      - arista
+veos4:
+    username: admin
+    password: admin
+    platform: arista_eos
+    hostname: 172.20.20.7
+    groups:
+      - arista
+veos5:
+    username: admin
+    password: admin
+    platform: arista_eos
+    hostname: 172.20.20.8
+    groups:
+      - arista
+veos6:
+    username: admin
+    password: admin
+    platform: arista_eos
+    hostname: 172.20.20.2
+    groups:
+      - arista
