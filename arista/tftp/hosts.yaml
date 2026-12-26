@@ -38,6 +38,6 @@ veos6:
     username: admin
     password: admin
     platform: arista_eos
-    hostname: 172.20.20.2
+    hostname: 172.20.20.3
     groups:
       - arista
